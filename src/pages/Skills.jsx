@@ -1,67 +1,71 @@
-import { lazy, Suspense } from 'react'
-import './styles/skills.scss'
-import Skeleton from 'react-loading-skeleton'
-const SkillsCard = lazy(() => import("../assets/SkillsCard"))
+import { useState } from "react";
 
-const skill = {
-  frontend: [
-    { img: "https://img.icons8.com/?size=100&id=v8RpPQUwv0N8&format=png&color=000000", name: "Html" },
-    { img: "https://img.icons8.com/?size=100&id=21278&format=png&color=000000", name: "Css" },
-    { img: "https://img.icons8.com/?size=100&id=PndQWK6M1Hjo&format=png&color=000000", name: "Bootstrap" },
-    { img: "https://img.icons8.com/?size=100&id=108784&format=png&color=000000", name: "Javascript" },
-    { img: "https://img.icons8.com/?size=100&id=asWSSTBrDlTW&format=png&color=000000", name: "React" },
-    { img: "https://img.icons8.com/?size=100&id=t4YbEbA834uH&format=png&color=000000", name: "React Native" },
-  ],
-  backend: [
-    { img: "https://img.icons8.com/?size=100&id=hsPbhkOH4FMe&format=png&color=000000", name: "NodeJS" },
-    { img: "https://img.icons8.com/?size=100&id=kg46nzoJrmTR&format=png&color=000000", name: "ExpressJS" },
-    { img: "https://img.icons8.com/?size=100&id=8rKdRqZFLurS&format=png&color=000000", name: "MongoDB" },
-  ],
-  tools: [
-    { img: "https://img.icons8.com/?size=100&id=y7WGoWNuIWac&format=png&color=000000", name: "VSCode" },
-    { img: "https://img.icons8.com/?size=100&id=2xFS7aynbwiR&format=png&color=000000", name: "Vercel" },
-    { img: "https://img.icons8.com/?size=100&id=13677&format=png&color=000000", name: "Adobe Photoshop" },
-    { img: "https://img.icons8.com/?size=100&id=iWw83PVcBpLw&format=png&color=000000", name: "Canva" },
-    { img: "https://img.icons8.com/?size=100&id=37619&format=png&color=000000", name: "MS Office" },
-  ]
-}
+const WEBSITE = "https://vercel.com";
 
-const Skills = () => {
+export default function App() {
+  const [name, setName] = useState("");
+  const [number, setNumber] = useState("");
+
+  const previewName = name.trim() || "{name}";
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const cleanNumber = number.replace(/\D/g, "");
+
+    if (cleanNumber.length < 10 || cleanNumber.length > 15) {
+      alert("Please enter a valid WhatsApp number with country code.");
+      return;
+    }
+
+    const message =
+      `Hello ${name.trim()}, how are you?\n\n` +
+      `Visit this website: ${WEBSITE}`;
+
+    const whatsappURL = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(
+      message
+    )}`;
+
+    window.open(whatsappURL, "_blank");
+  };
+
   return (
-    <section data-aos="fade" className='p-about-m-c container' id='skills'>
-      <h2>SKILLS</h2>
-      <article className='p-skills-article-c'>
-        <h4>Frontend Technologies</h4>
-        <div className="skills-container">
-          {skill.frontend.map((i, index) => (
-            <Suspense fallback={<Skeleton height={120} width={120} borderRadius={10} baseColor='gray' />}>
-              <SkillsCard key={index} img={i.img} name={i.name} />
-            </Suspense>
-          ))}
-        </div>
-      </article>
-      <article>
-        <h4>Backend & Database Technologies</h4>
-        <div className="skills-container">
-          {skill.backend.map((i, index) => (
-            <Suspense fallback={<Skeleton height={120} width={120} borderRadius={10} baseColor='gray' />}>
-              <SkillsCard key={index} img={i.img} name={i.name} />
-            </Suspense>
-          ))}
-        </div>
-      </article>
-      <article>
-        <h4>Tools & Platforms & Others</h4>
-        <div className="skills-container">
-          {skill.tools.map((i, index) => (
-            <Suspense fallback={<Skeleton height={120} width={120} borderRadius={10} baseColor='gray' />}>
-              <SkillsCard key={index} img={i.img} name={i.name} />
-            </Suspense>
-          ))}
-        </div>
-      </article>
-    </section>
-  )
-}
+    <div className="container">
+      <h2>WhatsApp Sender</h2>
 
-export default Skills
+      <form onSubmit={handleSubmit}>
+        <div className="form-group">
+          <label htmlFor="name">Recipient Name</label>
+          <input
+            type="text"
+            id="name"
+            placeholder="Enter name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+          />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="number">WhatsApp Number</label>
+          <input
+            type="tel"
+            id="number"
+            placeholder="+91 9876543210"
+            value={number}
+            onChange={(e) => setNumber(e.target.value)}
+            required
+          />
+        </div>
+
+        <label>Message Preview</label>
+        <div className="preview">
+          <div>Hello {previewName}, how are you?</div>
+          <div>Visit this website: {WEBSITE}</div>
+        </div>
+
+        <button type="submit">Send WhatsApp Message</button>
+      </form>
+    </div>
+  );
+}
