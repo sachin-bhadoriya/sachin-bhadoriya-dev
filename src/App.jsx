@@ -4,7 +4,7 @@ import { Route, Routes } from 'react-router-dom'
 import Navbar from './assets/Navbar'
 import Home from "./pages/Home"
 // import About from "./pages/About"
-// import Skills from "./pages/Skills"
+ import Skills from "./pages/Skills"
 // import Experience from "./pages/Experience"
 // import Project from "./pages/Project"
 // import Contact from "./pages/Contact"
@@ -40,6 +40,7 @@ const App = () => {
         <div className="pages">
           <Routes>
             <Route path='/' element={<Home />} />
+             <Route path='/my-toolkit' element={<Skills />} />
             {/* <Route path='/the-story' element={<About />} />
             <Route path='/my-toolkit' element={<Skills />} />
             <Route path='/journey' element={<Experience />} />
